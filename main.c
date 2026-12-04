@@ -1,4 +1,4 @@
-#include "modo_texto.h"
+#include "misc/modo_texto.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -10,10 +10,12 @@
 #define A Ajuda_jogo
 #define X Sair_jogo
 
-void novoJogo(void);
 void limpabuffer(void);
+
+void novoJogo(void);
 void menu(void);
 void FconverteMaiusculo(char *popt);
+void mexeMatriz(int p, int q);
 
 typedef struct{
 	char nome[51];
@@ -33,6 +35,8 @@ int main(){
 	menu();
 	return 0;
 }
+
+// ============================ MENU =======================================
 
 void menu(void){
 	char menuopt = '0';
@@ -57,6 +61,7 @@ void menu(void){
 				novoJogo();
 				break;
 			case Carregar_jogo:
+				
 				break;
 			case Rank_jogo:
 				break;
@@ -86,6 +91,8 @@ void limpabuffer(void) {
     }
 }
 
+// ============================ NOVO JOGO =======================================
+
 void novoJogo(void){
 	Partida jogo;
 	printf("\nDigite o nome do jogador: ");
@@ -108,9 +115,8 @@ void novoJogo(void){
 		}
 	}
 
-	jogo->frasco = malloc(4* sizeof(int *));
+	jogo.frasco = calloc(4, sizeof(int *));
 	for(int i=0; i<jogo.Nfrascos; i++){
-		jogo->frasco[i] = malloc(jogo.Nfrascos* sizeof(int));
+		jogo.frasco[i] = calloc(jogo.Nfrascos, sizeof(int));
 	}
-	 
 }
