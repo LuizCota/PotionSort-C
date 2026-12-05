@@ -3,18 +3,19 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define N Novo_jogo
-#define C Carregar_jogo
-#define R Rank_jogo
-#define S Salvar_jogo
-#define A Ajuda_jogo
-#define X Sair_jogo
+#define Novo_jogo 'N'
+#define Carregar_jogo 'C'
+#define Rank_jogo 'R'
+#define Salvar_jogo 'S'
+#define Ajuda_jogo 'A'
+#define Sair_jogo 'X'
 
 void limpabuffer(void);
 
 void novoJogo(void);
 void menu(void);
-void FconverteMaiusculo(char *popt);
+void converteMaiusculo(char *popt);
+void preencheMatriz(Partida jogo);
 void mexeMatriz(int p, int q);
 
 typedef struct{
@@ -31,7 +32,11 @@ typedef struct{
 	int movimentos;
 }Ranking;
 
+srand(time(NULL));
+
+
 int main(){
+
 	menu();
 	return 0;
 }
@@ -79,7 +84,7 @@ void menu(void){
 	}while(menuopt != Sair_jogo);
 }
 
-void FconverteMaiusculo(char *popt){
+void converteMaiusculo(char *popt){
 	if(*popt >= 97 && *popt <= 122){
 		*popt = *popt-32;
 	}
@@ -99,7 +104,7 @@ void novoJogo(void){
 	fgets(jogo.nome, sizeof(jogo.nome), stdin);
 	limpabuffer();
 
-	while(nivel != 1 || nivel != 2 || nivel != 3){
+	while(jogo.nivel != 1 && jogo.nivel != 2 && jogo.nivel != 3){
 		printf("\n\nSelecione uma dificuldade:\n1- Facil\n2- Media\n3- Dificil");
 		scanf("%d", &jogo.nivel);
 		switch(jogo.nivel){
@@ -116,7 +121,19 @@ void novoJogo(void){
 	}
 
 	jogo.frasco = calloc(4, sizeof(int *));
-	for(int i=0; i<jogo.Nfrascos; i++){
+	for(int i=0; i<4; i++){
 		jogo.frasco[i] = calloc(jogo.Nfrascos, sizeof(int));
+	}
+
+	preencheMatriz(jogo);
+}
+
+void preencheMatriz(Partida jogo){
+	int cores[jogo.Nfrascos*4];
+
+	for(int i=1; i<=(jogo.Nfrascos-2); i++){
+		for(int j=0; j<4; j++){
+			cores[j] = i;
+		}
 	}
 }
